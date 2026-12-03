@@ -1266,3 +1266,13 @@ Remaining acceptance: check actual Explorer
 icon and KDE/GNOME desktop menu appearance
 on a user's machine, since CI uses
 noninteractive hosted runners.
+
+## 2026-12-03 — desktop launcher shell regressions
+
+Added `test-desktop.sh`, an independent Linux Bash/coreutils regression
+suite with six passing local scenarios: fresh registration in a path
+with spaces, repeat registration, hard-link preservation, symlink,
+FIFO and directory rejection. Linux distribution CI runs this suite
+against the source installer. This does not change or count toward the
+367 xUnit tests from the earlier preview.2 release.
+Fresh .NET/packaging CI remains pending.

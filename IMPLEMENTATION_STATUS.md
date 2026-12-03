@@ -1384,3 +1384,14 @@ Remaining acceptance: check actual Explorer
 icon and KDE/GNOME desktop menu appearance
 on a user's machine, since CI uses
 noninteractive hosted runners.
+
+## 2026-12-03 — MdView launcher hardening
+
+The latest master review confirmed preview.2 remains the published
+MdView version, with the original 367/367 xUnit results on both target
+OSes. The two older open PRs (#2 and #3) are conflicting and were not
+merged. The portable Linux registration script now performs an atomic
+replacement and refuses nonregular launcher destinations. Six local
+isolated Bash regression scenarios passed and are wired into the Linux
+distribution CI. No C# or published artifacts were changed. Full CI
+for the new source commit is pending. See the [MdView status](Blackboard/Tools/MdView/IMPLEMENTATION_STATUS.md).

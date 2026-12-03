@@ -35,11 +35,15 @@ esac
 DESKTOP_DIR="$DATA_HOME/applications"
 DESKTOP_FILE="$DESKTOP_DIR/afrowave-mdview.desktop"
 mkdir -p -- "$DESKTOP_DIR"
-if [[ -L "$DESKTOP_FILE" ]]; then
-    printf 'Refusing symlink destination: %s\n' "$DESKTOP_FILE" >&2
+if [[ -L "$DESKTOP_FILE" || ( -e "$DESKTOP_FILE" && ! -f "$DESKTOP_FILE" ) ]]; then
+    printf 'Refusing non-regular launcher destination: %s\n' "$DESKTOP_FILE" >&2
     exit 2
 fi
-cat > "$DESKTOP_FILE" <<EOF
+# Write beside the destination, then replace the directory entry atomically.
+# Never truncate an existing inode (it could have other hard links).
+TEMP_FILE="$(mktemp -- "$DESKTOP_DIR/.afrowave-mdview.XXXXXXXX")"
+trap 'rm -f -- "$TEMP_FILE"' EXIT
+cat > "$TEMP_FILE" <<EOF_ENTRY
 [Desktop Entry]
 Version=1.0
 Type=Application
@@ -51,8 +55,11 @@ Icon=$ICON
 Terminal=true
 Categories=Utility;Viewer;
 StartupNotify=false
-EOF
-chmod 644 -- "$DESKTOP_FILE"
+EOF_ENTRY
+chmod 644 -- "$TEMP_FILE"
+# -T prevents accidentally moving the temporary file inside a directory.
+mv -fT -- "$TEMP_FILE" "$DESKTOP_FILE"
+trap - EXIT
 printf 'Installed user desktop launcher: %s\n' "$DESKTOP_FILE"
 printf 'Keep the extracted MdView folder at this path; re-run after moving it.\n'
 printf 'To remove the launcher: rm -- "%s"\n' "$DESKTOP_FILE"

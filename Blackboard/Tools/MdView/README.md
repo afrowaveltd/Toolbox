@@ -51,6 +51,10 @@ The menu launcher refers to the unpacked location;
 re-run the script if you move the folder.
 The terminal viewer itself is unchanged.
 
+The current source additionally registers the launcher atomically and
+rejects nonregular destinations; see [launcher safety and regression tests](Docs/Desktop-Launcher-Safety/en.md).
+This improvement is not in the immutable preview.2 archive.
+
 The public `0.1.0-preview.1` artifacts remain
 immutable and lack this integration. The
 [icon-enabled `0.1.0-preview.2` is published](https://github.com/afrowaveltd/Toolbox/releases/tag/mdview-v0.1.0-preview.2),

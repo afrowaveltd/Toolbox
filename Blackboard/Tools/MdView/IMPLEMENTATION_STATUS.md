@@ -2874,3 +2874,21 @@ Remaining acceptance: check actual Explorer
 icon and KDE/GNOME desktop menu appearance
 on a user's machine, since CI uses
 noninteractive hosted runners.
+
+## 2026-12-03 — atomic Linux desktop launcher registration
+
+- Replace the direct destination write with a same-directory temporary file,
+  mode 0644 and atomic GNU `mv -fT` replacement. Existing hard-linked files
+  are no longer truncated or chmodded through the launcher pathname.
+  Reject symbolic links, FIFOs, directories and other nonregular destinations.
+  Clean the temporary file on normal shell exit/failure.
+- The six isolated Bash regressions passed locally: fresh registration
+  in a path containing spaces, repeat registration, hard-link preservation,
+  symlink rejection, FIFO rejection and directory rejection. The test
+  invokes the real registration script against disposable fixtures, not a
+  desktop session. Linux distribution CI now invokes the same suite.
+- [Launcher safety contract](Docs/Desktop-Launcher-Safety/en.md).
+- No C# behavior, journal format, package version or published release
+  was changed. The earlier preview.2 binaries are immutable; the fix is
+  source-only until the next preview release. Full .NET/packaging CI is
+  pending for this commit (no local SDK).

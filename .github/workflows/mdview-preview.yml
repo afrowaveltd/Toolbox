@@ -40,6 +40,10 @@ jobs:
         uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
+      - name: Run Linux desktop launcher regressions
+        if: runner.os == 'Linux'
+        shell: bash
+        run: bash Blackboard/Tools/MdView.Tests/test-desktop.sh Blackboard/Tools/MdView/Assets/install-desktop.sh
       - name: Run focused MdView regressions
         run: dotnet test Blackboard/Tools/MdView.Tests/MdView.Tests.csproj -c Release --nologo
       - name: Publish self-contained, untrimmed, single-file executable
