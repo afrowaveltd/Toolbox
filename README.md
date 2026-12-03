@@ -190,6 +190,7 @@ open linked files automatically. See the
 
 ## Design-only and future work
 
+- [Backpack / AJIS 2 design capture](Backpack/README.md) preserves the later design discussion; [legacy PR reconciliation](Docs/Legacy-PR-Reconciliation/en.md) records the disposition of PRs #2 and #3.
 - [AJIS / A2 notes](Ajis/README.md) are **design notes**, not a shipped AJIS 2.0 Toolbox runtime; the historic project is [Ajis.Dotnet](https://github.com/afrowaveltd/Ajis.Dotnet).
 - Suitcase, GetConnected, SemTam/TamTam, TalkToMe and future ExchangeHouse converters are separate future work; this listing does **not** imply completed projects.
 - The repository's [Afrowave Id rebuild](Docs/Id-Rebuild-Review/en.md), [high-availability](Docs/Id-High-Availability-and-Replication/en.md), [regional routing](Docs/Id-Autodiscovery-and-Regional-Routing/en.md) and [Observer](Docs/Id-Observer-and-Uplink/en.md) documents are exploratory designs, not implemented Id services in Toolbox.

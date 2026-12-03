@@ -1395,3 +1395,7 @@ replacement and refuses nonregular launcher destinations. Six local
 isolated Bash regression scenarios passed and are wired into the Linux
 distribution CI. No C# or published artifacts were changed. Full CI
 for the new source commit is pending. See the [MdView status](Blackboard/Tools/MdView/IMPLEMENTATION_STATUS.md).
+
+## 2026-12-03 — historical PR reconciliation
+
+Preserved PR #2 AJIS 2 design documentation, without its obsolete empty project/SDK/CI changes. PR #3 is an alternative experimental paging/cache implementation; retain its immutable source as a reference and avoid parallel production paths. See [decision record](Docs/Legacy-PR-Reconciliation/en.md). No runtime change or new release. Previous launcher commit `00459c5` passed both .NET and distribution CI.
