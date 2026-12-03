@@ -421,3 +421,8 @@ the official executable and desktop icon; it remains distinct
 from the benchmark utility.
 
 [Manual HDD benchmark instructions](Blackboard/Tools/MdView.Benchmarks/README.md).
+
+
+## MdView installer candidate (2026-12-03)
+
+The [Windows MSI and Debian/Ubuntu DEB](Blackboard/Tools/MdView/Docs/Installers/en.md) are prepared in source for preview.3, with PATH integration and CI installation/removal gates. Preview.2 remains the published version.

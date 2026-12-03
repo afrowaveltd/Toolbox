@@ -23,7 +23,7 @@ permissions:
 jobs:
   package:
     name: Publish and smoke test MdView (${{ matrix.rid }})
-    if: github.event_name != 'create' || (github.ref_type == 'branch' && github.ref_name == 'release/mdview-v0.1.0-preview.2')
+    if: github.event_name != 'create' || (github.ref_type == 'branch' && github.ref_name == 'release/mdview-v0.1.0-preview.3')
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -58,7 +58,7 @@ jobs:
           $bin = Join-Path (Resolve-Path dist/stage) $exe
           if (-not $IsWindows) { chmod +x $bin }
           $versionOutput = (& $bin --version | Out-String).Trim()
-          if ($LASTEXITCODE -ne 0 -or $versionOutput -ne 'mdview 0.1.0-preview.2') {
+          if ($LASTEXITCODE -ne 0 -or $versionOutput -ne 'mdview 0.1.0-preview.3') {
             throw "Incorrect published executable version: $versionOutput"
           }
           $helpOutput = (& $bin --help | Out-String)
@@ -126,10 +126,10 @@ jobs:
         shell: pwsh
         run: |
           Copy-Item LICENSE.txt dist/stage/LICENSE.txt
-          Copy-Item Blackboard/Tools/MdView/Docs/Second-Preview-Release/en.md dist/stage/README.md
+          Copy-Item Blackboard/Tools/MdView/Docs/Installers/en.md dist/stage/README.md
           Copy-Item Blackboard/Tools/MdView/README.md dist/stage/PROJECT_README.md
           New-Item -ItemType Directory -Force -Path dist/packages | Out-Null
-          $name = 'mdview-0.1.0-preview.2-${{ matrix.rid }}'
+          $name = 'mdview-0.1.0-preview.3-${{ matrix.rid }}'
           if ($IsWindows) {
             $archive = "dist/packages/$name.zip"
             Compress-Archive -Path 'dist/stage/*' -DestinationPath $archive -CompressionLevel Optimal
@@ -146,7 +146,7 @@ jobs:
       - name: Smoke test extracted archive (not just publish directory)
         shell: pwsh
         run: |
-          $name = 'mdview-0.1.0-preview.2-${{ matrix.rid }}'
+          $name = 'mdview-0.1.0-preview.3-${{ matrix.rid }}'
           $extracted = 'dist/extracted'
           New-Item -ItemType Directory -Force -Path $extracted | Out-Null
           if ($IsWindows) {
@@ -161,7 +161,7 @@ jobs:
           $bin = Join-Path (Resolve-Path $extracted) $exe
           if (-not (Test-Path -LiteralPath $bin)) { throw 'Packaged executable missing.' }
           $version = (& $bin --version | Out-String).Trim()
-          if ($LASTEXITCODE -ne 0 -or $version -ne 'mdview 0.1.0-preview.2') {
+          if ($LASTEXITCODE -ne 0 -or $version -ne 'mdview 0.1.0-preview.3') {
             throw "Extracted archive smoke test failed: $version"
           }
           if (-not (Test-Path -LiteralPath (Join-Path $extracted 'LICENSE.txt'))) {
@@ -177,10 +177,32 @@ jobs:
               -not (Test-Path -LiteralPath (Join-Path $extracted 'install-desktop.sh'))) {
             throw 'Packaged Linux desktop registration script missing.'
           }
+      - name: Build and verify native installer
+        shell: pwsh
+        run: |
+          if ($IsWindows) {
+            dotnet tool install --tool-path dist/wix wix --version 4.0.4 --allow-roll-forward
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $publish = (Resolve-Path dist/stage).Path
+            $installer = 'dist/packages/mdview-0.1.0-preview.3-win-x64.msi'
+            & ./dist/wix/wix.exe build -arch x64 -d "PublishDir=$publish" -o $installer Blackboard/Tools/MdView/Packaging/MdView.wxs
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            & ./Blackboard/Tools/MdView.Tests/test-msi.ps1 -Msi $installer
+          }
+          else {
+            $installer = 'dist/packages/mdview_0.1.0~preview.3_amd64.deb'
+            bash Blackboard/Tools/MdView/Packaging/build-deb.sh dist/stage $installer
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            bash Blackboard/Tools/MdView.Tests/test-deb.sh $installer
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          $hash = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
+          $basename = [System.IO.Path]::GetFileName($installer)
+          [System.IO.File]::WriteAllText("$installer.sha256", "$hash  $basename" + [Environment]::NewLine)
       - name: Upload smoke-tested preview archive
         uses: actions/upload-artifact@v4
         with:
-          name: mdview-0.1.0-preview.2-${{ matrix.rid }}
+          name: mdview-0.1.0-preview.3-${{ matrix.rid }}
           path: dist/packages/*
           if-no-files-found: error
           retention-days: 30
@@ -188,7 +210,7 @@ jobs:
   release:
     name: Publish GitHub prerelease from explicitly created release branch
     needs: [package]
-    if: github.event_name == 'create' && github.ref_type == 'branch' && github.ref_name == 'release/mdview-v0.1.0-preview.2'
+    if: github.event_name == 'create' && github.ref_type == 'branch' && github.ref_name == 'release/mdview-v0.1.0-preview.3'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -196,19 +218,23 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v4
         with:
-          pattern: mdview-0.1.0-preview.2-*
+          pattern: mdview-0.1.0-preview.3-*
           path: dist/packages
           merge-multiple: true
       - name: Publish prerelease after both smoke-tested archives exist
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test -f dist/packages/mdview-0.1.0-preview.2-win-x64.zip
-          test -f dist/packages/mdview-0.1.0-preview.2-linux-x64.tar.gz
-          test -f dist/packages/mdview-0.1.0-preview.2-win-x64.zip.sha256
-          test -f dist/packages/mdview-0.1.0-preview.2-linux-x64.tar.gz.sha256
-          gh release create mdview-v0.1.0-preview.2 dist/packages/* \
+          test -f dist/packages/mdview-0.1.0-preview.3-win-x64.zip
+          test -f dist/packages/mdview-0.1.0-preview.3-linux-x64.tar.gz
+          test -f dist/packages/mdview-0.1.0-preview.3-win-x64.zip.sha256
+          test -f dist/packages/mdview-0.1.0-preview.3-linux-x64.tar.gz.sha256
+          test -f dist/packages/mdview-0.1.0-preview.3-win-x64.msi
+          test -f dist/packages/mdview-0.1.0-preview.3-win-x64.msi.sha256
+          test -f dist/packages/mdview_0.1.0~preview.3_amd64.deb
+          test -f dist/packages/mdview_0.1.0~preview.3_amd64.deb.sha256
+          gh release create mdview-v0.1.0-preview.3 dist/packages/* \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "MdView 0.1.0-preview.2" \
-            --notes-file Blackboard/Tools/MdView/Docs/Second-Preview-Release/en.md \
+            --title "MdView 0.1.0-preview.3" \
+            --notes-file Blackboard/Tools/MdView/Docs/Installers/en.md \
             --prerelease

@@ -309,3 +309,8 @@ table block measurement for seamless in-page native
 tables is a future incremental milestone.
 
 [Native table details](../Native-Spectre-Tables/en.md).
+
+
+## Native installer candidate
+
+See [MSI/DEB installation and PATH](../Installers/en.md) for the next preview.3 source candidate. The earlier preview.2 remains published.

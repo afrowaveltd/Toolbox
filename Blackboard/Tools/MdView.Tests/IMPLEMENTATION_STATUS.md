@@ -1276,3 +1276,15 @@ FIFO and directory rejection. Linux distribution CI runs this suite
 against the source installer. This does not change or count toward the
 367 xUnit tests from the earlier preview.2 release.
 Fresh .NET/packaging CI remains pending.
+
+## 2026-12-03 — native installer candidate
+
+Prepared source version 0.1.0-preview.3 with Windows x64 WiX MSI
+(machine PATH via Windows Installer) and Debian/Ubuntu amd64 DEB
+(/usr/bin symlink plus system desktop launcher). The previous
+preview.2 remains published and immutable. Portable archives remain.
+Local DEB fixture build/extraction, symlink execution, permissions and
+missing-input rejection verified without .NET. CI is configured to
+build the real packages, install, execute through PATH, reinstall,
+uninstall and generate SHA-256 files. New CI results and physical
+Windows/Debian acceptance are pending; no release claimed.

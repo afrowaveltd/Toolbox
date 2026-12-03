@@ -1399,3 +1399,15 @@ for the new source commit is pending. See the [MdView status](Blackboard/Tools/M
 ## 2026-12-03 — historical PR reconciliation
 
 Preserved PR #2 AJIS 2 design documentation, without its obsolete empty project/SDK/CI changes. PR #3 is an alternative experimental paging/cache implementation; retain its immutable source as a reference and avoid parallel production paths. See [decision record](Docs/Legacy-PR-Reconciliation/en.md). No runtime change or new release. Previous launcher commit `00459c5` passed both .NET and distribution CI.
+
+## 2026-12-03 — native installer candidate
+
+Prepared source version 0.1.0-preview.3 with Windows x64 WiX MSI
+(machine PATH via Windows Installer) and Debian/Ubuntu amd64 DEB
+(/usr/bin symlink plus system desktop launcher). The previous
+preview.2 remains published and immutable. Portable archives remain.
+Local DEB fixture build/extraction, symlink execution, permissions and
+missing-input rejection verified without .NET. CI is configured to
+build the real packages, install, execute through PATH, reinstall,
+uninstall and generate SHA-256 files. New CI results and physical
+Windows/Debian acceptance are pending; no release claimed.

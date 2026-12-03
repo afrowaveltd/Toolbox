@@ -74,3 +74,8 @@ Old `preview.1` artifacts remain unchanged. Terminal-only
 behavior and the production journal algorithm are unchanged.
 No MSI or DEB installer is implied by this release.
 [Preview.2 usage](Blackboard/Tools/MdView/Docs/Second-Preview-Release/en.md).
+
+
+## MdView 0.1.0-preview.3 — installer candidate (unpublished)
+
+Windows MSI and Debian/Ubuntu DEB with PATH integration, alongside the portable archives. See [installer guide](Blackboard/Tools/MdView/Docs/Installers/en.md). Publication requires successful CI and an explicit release branch.

@@ -6,8 +6,8 @@
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
     <AssemblyName>mdview</AssemblyName>
-    <Version>0.1.0-preview.2</Version>
-    <FileVersion>0.1.0.2</FileVersion>
+    <Version>0.1.0-preview.3</Version>
+    <FileVersion>0.1.0.3</FileVersion>
     <Description>Preview terminal Markdown reader with opt-in disk-backed local paging.</Description>
   </PropertyGroup>
   <PropertyGroup Condition="'$(OS)' == 'Windows_NT'">

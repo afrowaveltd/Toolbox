@@ -1,4 +1,6 @@
-# mdview — terminal Markdown reader (0.1.0-preview.2 prerelease)
+# mdview — terminal Markdown reader (0.1.0-preview.3 candidate)
+
+**Installer candidate:** see [Windows MSI and Debian/Ubuntu DEB](Docs/Installers/en.md). The latest published version is still preview.2 until CI and release publication succeed.
 
 > **Current journal I/O behavior (2026-11-22):** Production MdView
 > uses the **original unconditional append-position setters** (mode A),
