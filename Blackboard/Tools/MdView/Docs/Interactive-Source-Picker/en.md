@@ -68,3 +68,6 @@ require a fresh maintainer run.
 
 
 On Windows, the local file browser now offers **Change drive**. Drive switching retains the Markdown filter and does not change the process working directory. Escape returns to the original folder.
+
+
+The main menu includes **Settings** with persistent per-user preferences for the local picker and local viewing modes. See [settings](../Settings/en.md).

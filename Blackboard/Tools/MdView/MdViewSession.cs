@@ -50,6 +50,11 @@ public sealed class MdViewSession
             }
 
             var result = await display(current, cancellationToken).ConfigureAwait(false);
+            if (current.ReturnToSourceMenu && result.ExitCode == 0 && waitForCompletion)
+            {
+                current = new MdViewCommand(MdViewSourceKind.Interactive);
+                continue;
+            }
             if (result.ExitCode != 0 || !result.Displayed ||
                 current.Kind == MdViewSourceKind.SourcePager || !waitForCompletion)
                 return result.ExitCode;

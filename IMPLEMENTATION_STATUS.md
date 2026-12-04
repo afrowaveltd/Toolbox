@@ -1423,3 +1423,10 @@ process CWD. Linux/macOS local menus and existing provider contracts
 remain unchanged. Seven focused FileBrowser regressions and an
 additional assertion in the existing MdView picker test are authored;
 new CI verification is pending. No new public release is claimed.
+
+## 2026-12-04 — application settings
+
+Added interactive Settings with explicit Save/Cancel/Restore defaults, per-user JSON and bounded validated loading. File icons, Unicode hint, local complete/raw/formatted/native viewing, pager row count, FileBrowser menu size and native width/centering/long tables map to existing capabilities. Interactive pagers return to the source menu. Explicit CLI modes and piped invocations remain unchanged; remote navigation is not paged by these settings. FileBrowser exposes an optional Unicode override so explicit Off wins over locale inference. New CI verification pending; no public package or release claimed.
+
+
+Added focused settings tests: missing/invalid/oversized JSON, round-trip replacement, invalid-save preservation, Unicode/icon precedence, real local command mapping, keyboard save/cancel, picker integration and return from pager. Also added FileBrowser Unicode override tests for both values. Previous drive-selection commit `89954cf` passed .NET and Windows/Linux installer CI. New results pending.

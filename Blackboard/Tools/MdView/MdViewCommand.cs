@@ -53,6 +53,10 @@ public sealed record MdViewCommand(MdViewSourceKind Kind, string? Value = null, 
     /// </summary>
     public bool LongNativeTables { get; init; }
 
+    // Internal defaults selected by the interactive application, not CLI options.
+    internal int PageRows { get; init; }
+    internal bool ReturnToSourceMenu { get; init; }
+
     /// <summary>Converts command-line tokens to a strongly typed source command.</summary>
     /// <param name="args">CLI arguments, excluding the executable name.</param>
     /// <returns>A command describing the selected source or interactive/help action.</returns>

@@ -1148,3 +1148,8 @@ Do not infer an optimization speedup from one run.
 ## Windows drive selection
 
 The local file menu now offers **Change drive** on Windows through the shared FileBrowser. Choose a drive root and continue browsing with the existing Markdown filter. Escape or an unreadable drive leaves the current folder unchanged. Linux is unchanged. See [shared picker](../../SpectreConsole/FileBrowser/Docs/Windows-Drive-Selection/en.md).
+
+
+## Application settings
+
+Choose **Settings** in the main menu to configure icons, terminal Unicode, local viewing/paging and native reading width. Preferences persist in a per-user JSON file. See [settings](Docs/Settings/en.md). Explicit CLI modes remain unchanged.

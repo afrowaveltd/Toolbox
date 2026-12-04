@@ -65,3 +65,6 @@ process CWD. Linux/macOS local menus and existing provider contracts
 remain unchanged. Seven focused FileBrowser regressions and an
 additional assertion in the existing MdView picker test are authored;
 new CI verification is pending. No new public release is claimed.
+
+
+Added focused settings tests: missing/invalid/oversized JSON, round-trip replacement, invalid-save preservation, Unicode/icon precedence, real local command mapping, keyboard save/cancel, picker integration and return from pager. Also added FileBrowser Unicode override tests for both values. Previous drive-selection commit `89954cf` passed .NET and Windows/Linux installer CI. New results pending.

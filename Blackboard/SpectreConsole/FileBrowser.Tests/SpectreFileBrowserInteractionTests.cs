@@ -165,6 +165,33 @@ public sealed class SpectreFileBrowserInteractionTests
         Assert.DoesNotContain("Select current folder", console.Output);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task Explicit_unicode_override_controls_automatic_file_icons(bool unicode)
+    {
+        var path = CreateFixture();
+        try
+        {
+            var console = ConsoleWithInput();
+            console.Profile.Capabilities.Unicode = !unicode;
+            console.Input.PushKey(ConsoleKey.Enter);
+            var result = await new SpectreFileBrowser(new FileBrowserLocalSource(), console)
+                .PickAsync(new FileBrowserLocation("local", path),
+                    options: new SpectreFileBrowserOptions
+                    {
+                        IconMode = FileBrowserIconMode.Auto,
+                        UnicodeOverride = unicode
+                    });
+            Assert.True(result.IsSelected);
+            Assert.Equal(unicode, console.Output.Contains("·", StringComparison.Ordinal));
+        }
+        finally
+        {
+            Directory.Delete(path, recursive: true);
+        }
+    }
+
     private sealed class UnreadableSource : IFileBrowserSource
     {
         public string Id => "blocked";

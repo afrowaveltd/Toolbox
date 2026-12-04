@@ -314,3 +314,6 @@ tables is a future incremental milestone.
 ## Native installer candidate
 
 See [MSI/DEB installation and PATH](../Installers/en.md) for the next preview.3 source candidate. The earlier preview.2 remains published.
+
+
+See [application settings](../Settings/en.md) for interactive defaults; explicit CLI modes retain their documented behavior.

@@ -12,12 +12,22 @@ public sealed class MdViewInteractiveSourcePicker
     private const string LocalLabel = "Local Markdown file";
     private const string UrlLabel = "HTTPS Markdown URL";
     private const string GitHubLabel = "GitHub repository (browse Markdown links)";
+    private const string SettingsLabel = "Settings";
     private const string ExitLabel = "Exit";
     private readonly IAnsiConsole _console;
+    private readonly MdViewSettingsStore _settings;
+    private readonly bool _detectedUnicode;
 
     /// <summary>Create the picker for an interactive Spectre.Console terminal.</summary>
-    public MdViewInteractiveSourcePicker(IAnsiConsole console) =>
+    public MdViewInteractiveSourcePicker(IAnsiConsole console)
+        : this(console, new MdViewSettingsStore()) { }
+
+    internal MdViewInteractiveSourcePicker(IAnsiConsole console, MdViewSettingsStore settings)
+    {
         _console = console ?? throw new ArgumentNullException(nameof(console));
+        _settings = settings ?? throw new ArgumentNullException(nameof(settings));
+        _detectedUnicode = console.Profile.Capabilities.Unicode;
+    }
 
     /// <summary>
     /// Selects an existing local Markdown file or an HTTPS/GitHub identity.
@@ -37,6 +47,7 @@ public sealed class MdViewInteractiveSourcePicker
         while (true)
         {
             cancellationToken.ThrowIfCancellationRequested();
+            _console.Profile.Capabilities.Unicode = _settings.Current.UnicodeOverride ?? _detectedUnicode;
             _console.Clear();
             _console.Write(new Text("Afrowave mdview — choose a document source" + Environment.NewLine));
             if (feedback is not null)
@@ -47,23 +58,25 @@ public sealed class MdViewInteractiveSourcePicker
 
             var selection = await new SelectionPrompt<string>()
                 .Title("Open Markdown from")
-                .PageSize(4)
-                .AddChoices(LocalLabel, UrlLabel, GitHubLabel, ExitLabel)
+                .PageSize(5)
+                .AddChoices(LocalLabel, UrlLabel, GitHubLabel, SettingsLabel, ExitLabel)
                 .AddCancelResult(ExitLabel)
                 .ShowAsync(_console, cancellationToken);
 
             if (selection == ExitLabel)
                 return null;
 
+            if (selection == SettingsLabel)
+            {
+                await new MdViewSettingsMenu(_console, _settings).EditAsync(cancellationToken);
+                continue;
+            }
+
             if (selection == LocalLabel)
             {
                 var result = await browser.PickAsync(
                     new FileBrowserLocation("local", start), FileBrowserPickMode.File,
-                    new SpectreFileBrowserOptions
-                    {
-                        FileFilter = new FileBrowserFileFilter(
-                            nameMatcher: new FileBrowserNameMatcher("*.md;*.markdown"))
-                    }, cancellationToken);
+                    _settings.Current.BrowserOptions(), cancellationToken);
 
                 if (!result.IsSelected)
                     continue; // Escape in FileBrowser means back to source menu, not exit.
@@ -75,7 +88,7 @@ public sealed class MdViewInteractiveSourcePicker
                     feedback = "Only .md and .markdown files can be displayed.";
                     continue;
                 }
-                return new MdViewCommand(MdViewSourceKind.Local, path);
+                return _settings.Current.LocalCommand(path);
             }
 
             if (selection == UrlLabel)

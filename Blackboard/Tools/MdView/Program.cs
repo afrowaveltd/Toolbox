@@ -42,10 +42,27 @@ static async Task<int> RunAsync(string[] args)
 
     try
     {
+        // Explicit CLI source/mode/options retain their contract. Only interactive
+        // sessions load preferences; pipelines do not depend on user settings.
+        var settings = new MdViewSettingsStore();
+        if (canWait)
+        {
+            try
+            {
+                settings = new MdViewSettingsStore(MdViewSettingsStore.DefaultPath());
+                settings.Load();
+            }
+            catch (InvalidOperationException ex)
+            {
+                Console.Error.WriteLine("Unable to locate settings: " + ex.Message);
+            }
+            if (settings.Warning is not null)
+                Console.Error.WriteLine(settings.Warning);
+        }
+        var picker = new MdViewInteractiveSourcePicker(console, settings);
         return await new MdViewSession(console).RunAsync(
             initial,
-            token => new MdViewInteractiveSourcePicker(console)
-                .PickAsync(Environment.CurrentDirectory, token),
+            token => picker.PickAsync(Environment.CurrentDirectory, token),
             (command, token) => DisplayAsync(command, console, token),
             waitForCompletion: canWait);
     }
@@ -123,7 +140,7 @@ static async Task<MdViewDisplayResult> DisplayAsync(
         {
             // Explicit experimental mode: bounded, independently parsed pages.
             await new MdViewFormattedPreviewPager(console).RunAsync(
-                command.Value!, cancellationToken: cancellationToken);
+                command.Value!, linesPerPage: command.PageRows, cancellationToken: cancellationToken);
             return new MdViewDisplayResult(0, false);
         }
 
@@ -132,7 +149,7 @@ static async Task<MdViewDisplayResult> DisplayAsync(
             // Explicit opt-in: disk-indexed mixed Markdown/native Spectre
             // pages. The existing compact "preview" mode is unchanged.
             await new MdViewMixedPreviewPager(console).RunAsync(
-                command.Value!, cancellationToken: cancellationToken,
+                command.Value!, linesPerPage: command.PageRows, cancellationToken: cancellationToken,
                 maximumContentColumns: command.MaximumContentColumns,
                 centerContent: command.CenterContent,
                 longNativeTables: command.LongNativeTables);
@@ -143,7 +160,8 @@ static async Task<MdViewDisplayResult> DisplayAsync(
         {
             // This source-line viewer already owns its own Next/Back/Exit prompts.
             await new MdViewSourcePager(console).RunAsync(
-                command.Value!, cancellationToken: cancellationToken);
+                command.Value!, linesPerPage: command.PageRows == 0 ? 24 : command.PageRows,
+                cancellationToken: cancellationToken);
             return new MdViewDisplayResult(0, false);
         }
 

@@ -121,3 +121,6 @@ Inspired by [Lutonet/SpectreConsoleFileBrowser](https://github.com/Lutonet/Spect
 ## Windows drive selection (next preview)
 
 The local Windows picker supports **Change drive** in file and folder modes. See [Windows drive selection](Docs/Windows-Drive-Selection/en.md). The source package candidate is 0.1.0-preview.2; published 0.1.0-preview.1 is unchanged.
+
+
+Hosts can supply `SpectreFileBrowserOptions.UnicodeOverride` to explicitly override automatic Unicode detection. Null retains the previous behavior.

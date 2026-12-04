@@ -33,6 +33,9 @@ public sealed record SpectreFileBrowserOptions
     /// <summary>Choose Unicode/emoji/plain-text icons.</summary>
     public FileBrowserIconMode IconMode { get; init; } = FileBrowserIconMode.Auto;
 
+    /// <summary>Explicit terminal Unicode capability, or null for automatic detection.</summary>
+    public bool? UnicodeOverride { get; init; }
+
     /// <summary>Optional initial filename filter.</summary>
     public FileBrowserFileFilter? FileFilter { get; init; }
 
@@ -164,7 +167,7 @@ public sealed class SpectreFileBrowser
         // Spectre's Unicode capability can be falsely negative on Linux UTF-8 shells.
         // Supplement it only for the real console, never for injected/test consoles.
         var isDefaultConsole = ReferenceEquals(_console, AnsiConsole.Console);
-        var supportsUnicode = FileBrowserTerminalDetection.SupportsUnicode(
+        var supportsUnicode = options.UnicodeOverride ?? FileBrowserTerminalDetection.SupportsUnicode(
             _console.Profile.Capabilities.Unicode,
             _console.Profile.Capabilities.Interactive,
             isDefaultConsole && Console.IsOutputRedirected,
