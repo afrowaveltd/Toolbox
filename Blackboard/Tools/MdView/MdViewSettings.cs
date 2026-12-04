@@ -124,7 +124,7 @@ internal sealed class MdViewSettingsStore
                 throw new InvalidDataException("Settings exceed 64 KiB.");
             // Bound even a file that grows after opening.
             var buffer = new byte[MaxBytes + 1];
-            var count = stream.ReadAtLeast(buffer, buffer.Length, throwIfEndOfStream: false);
+            var count = stream.ReadAtLeast(buffer, buffer.Length, false);
             if (count > MaxBytes)
                 throw new InvalidDataException("Settings exceed 64 KiB.");
             var value = JsonSerializer.Deserialize<MdViewSettings>(

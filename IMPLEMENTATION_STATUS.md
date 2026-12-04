@@ -1430,3 +1430,7 @@ Added interactive Settings with explicit Save/Cancel/Restore defaults, per-user 
 
 
 Added focused settings tests: missing/invalid/oversized JSON, round-trip replacement, invalid-save preservation, Unicode/icon precedence, real local command mapping, keyboard save/cancel, picker integration and return from pager. Also added FileBrowser Unicode override tests for both values. Previous drive-selection commit `89954cf` passed .NET and Windows/Linux installer CI. New results pending.
+
+## 2026-12-04 — settings compilation fix
+
+CI for `7c42989` failed with CS1739 in MdViewSettings.Load: the named argument to Stream.ReadAtLeast was rejected on both Windows and Linux. Use the positional boolean argument (false), preserving bounded reads and allowing EOF before the requested length. Windows UI regression job and documentation link check passed; MdView tests and packaging could not start because of compilation. New CI pending.
