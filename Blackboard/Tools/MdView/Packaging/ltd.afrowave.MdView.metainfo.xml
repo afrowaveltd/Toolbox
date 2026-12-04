@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ltd.afrowave.MdView</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>MdView</name>
+  <summary>Read Markdown documents in a terminal</summary>
+  <developer id="ltd.afrowave"><name>Afrowave</name></developer>
+  <description>
+    <p>MdView is a terminal Markdown reader with interactive file browsing, formatted documents, syntax highlighting and optional disk-backed paging. Open local Markdown files, HTTPS documents and public GitHub repositories.</p>
+    <p>Customize icons, Unicode capability, reading width and native table pagination in the settings menu. The application opens in a terminal and does not require a graphical browser.</p>
+  </description>
+  <launchable type="desktop-id">afrowave-mdview.desktop</launchable>
+  <url type="homepage">https://github.com/afrowaveltd/Toolbox/tree/master/Blackboard/Tools/MdView</url>
+  <url type="bugtracker">https://github.com/afrowaveltd/Toolbox/issues</url>
+  <categories><category>Utility</category><category>Viewer</category></categories>
+  <keywords><keyword>Markdown</keyword><keyword>Terminal</keyword><keyword>Documentation</keyword></keywords>
+  <provides><binary>mdview</binary></provides>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Continued table with repeated headings and code blocks</caption>
+      <image type="source" width="2048" height="1306">https://raw.githubusercontent.com/afrowaveltd/Toolbox/master/Blackboard/Tools/MdView/Docs/Screenshots/continued-table.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Formatted Markdown with a native table</caption>
+      <image type="source" width="2048" height="729">https://raw.githubusercontent.com/afrowaveltd/Toolbox/master/Blackboard/Tools/MdView/Docs/Screenshots/native-preview.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Interactive source selection</caption>
+      <image type="source" width="721" height="684">https://raw.githubusercontent.com/afrowaveltd/Toolbox/master/Blackboard/Tools/MdView/Docs/Screenshots/main-menu.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>File browser with folder icons</caption>
+      <image type="source" width="735" height="626">https://raw.githubusercontent.com/afrowaveltd/Toolbox/master/Blackboard/Tools/MdView/Docs/Screenshots/file-browser.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Final page with commands, links and navigation</caption>
+      <image type="source" width="2048" height="1032">https://raw.githubusercontent.com/afrowaveltd/Toolbox/master/Blackboard/Tools/MdView/Docs/Screenshots/document-end.png</image>
+    </screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+</component>

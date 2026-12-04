@@ -90,3 +90,8 @@ Full .NET builds and real installer smoke checks are CI gates.
 Real Debian 13 and Windows desktop acceptance remain separate.\n\nSee [Public distribution](../Public-Distribution/en.md) for future repository and Snap options.
 
 [MdView README](../../README.md).
+
+
+## Software-center metadata
+
+DEB and RPM install `ltd.afrowave.MdView.metainfo.xml` under `/usr/share/metainfo`. The screenshots are hosted in the public GitHub repository and referenced by HTTPS URL, not downloaded by installation scripts. A software catalog must ingest this metadata for pre-installation display; a local DEB viewer may not show screenshots. The screenshots are actual Windows terminal captures and are also presented in the [project README](../../README.md). MSI retains its standard installer interface.

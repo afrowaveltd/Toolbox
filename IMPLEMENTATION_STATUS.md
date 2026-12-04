@@ -1438,3 +1438,7 @@ CI for `7c42989` failed with CS1739 in MdViewSettings.Load: the named argument t
 ## 2026-12-04 — RPM candidate and distribution roadmap
 
 Added upstream Fedora x86-64 RPM packaging and a clean Fedora 44 CI install/render/reinstall/remove check. The release gate requires the RPM and checksum alongside MSI, DEB and portable archives. No application behavior changed. Fedora testing is pending; Rocky/AlmaLinux and other versions are not certified. Previous `d608f61` .NET and MSI/DEB distribution workflows passed (47302394588, 47302394520). Maintainer reported positive Windows interactive icon/native pager/long-table acceptance; further manual checks and explicit publication approval are still pending. Public repository and optional Snap are documented proposals only.
+
+## 2026-12-04 — screenshot gallery and AppStream candidate
+
+Prepared README gallery and AppStream metadata using the five maintainer-provided Windows screenshots, with preserved original dimensions and matching captions. The metadata is installed by DEB and RPM and removed on uninstall. Linux CI validates XML and local screenshot mapping; actual software-center display requires catalog integration and is not guaranteed for direct DEB installation. Metadata references public raw GitHub URLs on master, so all five image files must be added before merging this branch. No new release published. Previous RPM/DEB/MSI distribution and .NET runs 47310293502 / 47310293516 passed.

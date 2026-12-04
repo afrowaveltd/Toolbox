@@ -20,6 +20,7 @@ mkdir -p -- "$TOP"/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
 for file in mdview icon.png LICENSE.txt README.md; do
     cp -- "$PUBLISH/$file" "$TOP/SOURCES/$file"
 done
+cp -- "$SCRIPT_DIR/ltd.afrowave.MdView.metainfo.xml" "$TOP/SOURCES/"
 cat > "$TOP/SOURCES/afrowave-mdview.desktop" <<'DESKTOP'
 [Desktop Entry]
 Version=1.0

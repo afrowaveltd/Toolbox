@@ -20,6 +20,7 @@ rpm -q mdview
 [[ "$(mdview --version)" == 'mdview 0.1.0-preview.3' ]]
 mdview local "$FIXTURE/smoke.md" | grep -F 'RPM smoke'
 test -f /usr/share/pixmaps/afrowave-mdview.png
+test -f /usr/share/metainfo/ltd.afrowave.MdView.metainfo.xml
 grep -Fx 'Terminal=true' /usr/share/applications/afrowave-mdview.desktop
 rpm -V mdview
 rpm -U --replacepkgs "$PACKAGE"
@@ -31,4 +32,5 @@ dnf -y remove mdview
 ! test -e /usr/libexec/mdview/mdview
 ! test -e /usr/share/applications/afrowave-mdview.desktop
 ! test -e /usr/share/pixmaps/afrowave-mdview.png
+! test -e /usr/share/metainfo/ltd.afrowave.MdView.metainfo.xml
 ! command -v mdview

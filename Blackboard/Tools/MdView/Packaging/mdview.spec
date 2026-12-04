@@ -28,6 +28,7 @@ install -Dm644 "%{_sourcedir}/icon.png" "%{buildroot}%{_datadir}/pixmaps/afrowav
 install -Dm644 "%{_sourcedir}/LICENSE.txt" "%{buildroot}%{_licensedir}/mdview/LICENSE.txt"
 install -Dm644 "%{_sourcedir}/README.md" "%{buildroot}%{_docdir}/mdview/README.md"
 install -Dm644 "%{_sourcedir}/afrowave-mdview.desktop" "%{buildroot}%{_datadir}/applications/afrowave-mdview.desktop"
+install -Dm644 "%{_sourcedir}/ltd.afrowave.MdView.metainfo.xml" "%{buildroot}%{_datadir}/metainfo/ltd.afrowave.MdView.metainfo.xml"
 mkdir -p "%{buildroot}%{_bindir}"
 ln -s ../libexec/mdview/mdview "%{buildroot}%{_bindir}/mdview"
 
@@ -37,6 +38,7 @@ ln -s ../libexec/mdview/mdview "%{buildroot}%{_bindir}/mdview"
 %{_libexecdir}/mdview/mdview
 %{_datadir}/pixmaps/afrowave-mdview.png
 %{_datadir}/applications/afrowave-mdview.desktop
+%{_datadir}/metainfo/ltd.afrowave.MdView.metainfo.xml
 %dir %{_licensedir}/mdview
 %license %{_licensedir}/mdview/LICENSE.txt
 %dir %{_docdir}/mdview

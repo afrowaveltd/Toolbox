@@ -1,6 +1,6 @@
 # mdview — terminal Markdown reader (0.1.0-preview.3 candidate)
 
-**Installer candidate:** see [Windows MSI and Debian/Ubuntu DEB](Docs/Installers/en.md). The latest published version is still preview.2 until CI and release publication succeed.
+**Installer candidate:** see [Windows MSI, Debian/Ubuntu DEB and Fedora RPM](Docs/Installers/en.md). The latest published version is still preview.2 until CI and release publication succeed.
 
 > **Current journal I/O behavior (2026-11-22):** Production MdView
 > uses the **original unconditional append-position setters** (mode A),
@@ -31,6 +31,31 @@ The earlier [preview.1](https://github.com/afrowaveltd/Toolbox/releases/tag/mdvi
 remains available and unchanged. MdView remains a
 portable CLI/TUI, not a system installer or NuGet package.
 
+
+
+## Screenshots
+
+Real Windows terminal screenshots from the preview.3 candidate, with user-selected icons, native preview and long tables. The same reader and settings are available on Linux. Click the images to view them at full resolution.
+
+**Formatted Markdown with a native table**
+
+[![Formatted Markdown with a native table](Docs/Screenshots/native-preview.png)](Docs/Screenshots/native-preview.png)
+
+**Interactive source selection**
+
+[![Interactive source selection](Docs/Screenshots/main-menu.png)](Docs/Screenshots/main-menu.png)
+
+**File browser with folder icons**
+
+[![File browser with folder icons](Docs/Screenshots/file-browser.png)](Docs/Screenshots/file-browser.png)
+
+**Continued table with repeated headings and code blocks**
+
+[![Continued table with repeated headings and code blocks](Docs/Screenshots/continued-table.png)](Docs/Screenshots/continued-table.png)
+
+**Final page with commands, links and navigation**
+
+[![Final page with commands, links and navigation](Docs/Screenshots/document-end.png)](Docs/Screenshots/document-end.png)
 
 ## Desktop icon integration (preview.2 candidate)
 

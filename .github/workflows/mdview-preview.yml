@@ -44,6 +44,14 @@ jobs:
         if: runner.os == 'Linux'
         shell: bash
         run: bash Blackboard/Tools/MdView.Tests/test-desktop.sh Blackboard/Tools/MdView/Assets/install-desktop.sh
+      - name: Validate AppStream metadata and screenshot map
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          python3 Blackboard/Tools/MdView.Tests/test-appstream.py
+          sudo apt-get update
+          sudo apt-get install -y appstream
+          appstreamcli validate --no-net Blackboard/Tools/MdView/Packaging/ltd.afrowave.MdView.metainfo.xml
       - name: Run focused MdView regressions
         run: dotnet test Blackboard/Tools/MdView.Tests/MdView.Tests.csproj -c Release --nologo
       - name: Publish self-contained, untrimmed, single-file executable

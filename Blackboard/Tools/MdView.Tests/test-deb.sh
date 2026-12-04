@@ -12,6 +12,7 @@ sudo apt-get install -y "$PACKAGE"
 [[ "$(mdview --version)" == 'mdview 0.1.0-preview.3' ]]
 grep -Fxq 'Terminal=true' /usr/share/applications/afrowave-mdview.desktop
 test -f /usr/share/pixmaps/afrowave-mdview.png
+test -f /usr/share/metainfo/ltd.afrowave.MdView.metainfo.xml
 sudo dpkg -i "$PACKAGE"
 [[ "$(mdview --version)" == 'mdview 0.1.0-preview.3' ]]
 sudo apt-get remove -y mdview
@@ -21,4 +22,5 @@ test ! -e /usr/bin/mdview
 test ! -L /usr/bin/mdview
 test ! -e /usr/lib/mdview/mdview
 test ! -e /usr/share/applications/afrowave-mdview.desktop
+test ! -e /usr/share/metainfo/ltd.afrowave.MdView.metainfo.xml
 printf 'DEB install, PATH resolution, reinstall and uninstall passed.\n'
