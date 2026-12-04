@@ -1434,3 +1434,7 @@ Added focused settings tests: missing/invalid/oversized JSON, round-trip replace
 ## 2026-12-04 — settings compilation fix
 
 CI for `7c42989` failed with CS1739 in MdViewSettings.Load: the named argument to Stream.ReadAtLeast was rejected on both Windows and Linux. Use the positional boolean argument (false), preserving bounded reads and allowing EOF before the requested length. Windows UI regression job and documentation link check passed; MdView tests and packaging could not start because of compilation. New CI pending.
+
+## 2026-12-04 — RPM candidate and distribution roadmap
+
+Added upstream Fedora x86-64 RPM packaging and a clean Fedora 44 CI install/render/reinstall/remove check. The release gate requires the RPM and checksum alongside MSI, DEB and portable archives. No application behavior changed. Fedora testing is pending; Rocky/AlmaLinux and other versions are not certified. Previous `d608f61` .NET and MSI/DEB distribution workflows passed (47302394588, 47302394520). Maintainer reported positive Windows interactive icon/native pager/long-table acceptance; further manual checks and explicit publication approval are still pending. Public repository and optional Snap are documented proposals only.

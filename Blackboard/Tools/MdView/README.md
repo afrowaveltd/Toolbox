@@ -1153,3 +1153,8 @@ The local file menu now offers **Change drive** on Windows through the shared Fi
 ## Application settings
 
 Choose **Settings** in the main menu to configure icons, terminal Unicode, local viewing/paging and native reading width. Preferences persist in a per-user JSON file. See [settings](Docs/Settings/en.md). Explicit CLI modes remain unchanged.
+
+
+## Public distribution
+
+See [installer formats](Docs/Installers/en.md) and [public distribution roadmap](Docs/Public-Distribution/en.md) for the RPM candidate, signed repository proposal and optional Snap. Publication requires maintainer approval.

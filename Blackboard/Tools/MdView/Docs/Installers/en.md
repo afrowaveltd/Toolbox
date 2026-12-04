@@ -51,22 +51,42 @@ sudo apt remove mdview
 
 The package does not delete user settings, caches or documents.
 Remove an old manually registered portable desktop launcher
-separately if necessary. The first target is Debian/Ubuntu amd64;
-RPM, ARM and other Linux distributions are not yet packaged.
+separately if necessary. The first DEB target is Debian/Ubuntu amd64. ARM is not yet packaged.
+
+## Fedora x86-64 (RPM candidate)
+
+The upstream RPM packages the same self-contained binary as the Linux
+archive and DEB. It installs a command under /usr/bin, a private
+executable under /usr/libexec/mdview, and a terminal desktop entry.
+
+~~~bash
+sudo dnf install ./mdview-0.1.0~preview.3-1.x86_64.rpm
+mdview --version
+mdview
+sudo dnf remove mdview
+~~~
+
+Verify the separate SHA-256 file before local installation. The
+candidate is unsigned and must not be presented as an official
+Fedora package. Fedora 44 clean-container installation, local
+rendering, reinstall and uninstall are CI gates. Rocky/AlmaLinux,
+other Fedora releases and physical desktop acceptance remain
+unverified. Containers are used only for CI; no container runtime
+is required to run the installed application.
 
 ## Build and verification
 
 The distribution workflow builds both packages from the same
 self-contained publish directories as the portable archives,
 then installs, runs the command via PATH, reinstalls and uninstalls
-on disposable Windows/Ubuntu runners. All four artifacts get
+on disposable Windows/Ubuntu runners. All five artifacts get
 SHA-256 files; the explicit preview release branch may publish
-only after the smoke checks pass. No publication is implied by
+only after the smoke checks pass, including the RPM and its checksum. No publication is implied by
 this source documentation.
 
 Local DEB fixture checks covered syntax, build, extraction,
 relative PATH symlink, executable permissions and missing input.
 Full .NET builds and real installer smoke checks are CI gates.
-Real Debian 13 and Windows desktop acceptance remain separate.
+Real Debian 13 and Windows desktop acceptance remain separate.\n\nSee [Public distribution](../Public-Distribution/en.md) for future repository and Snap options.
 
 [MdView README](../../README.md).

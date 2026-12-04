@@ -199,6 +199,23 @@ jobs:
           $hash = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash.ToLowerInvariant()
           $basename = [System.IO.Path]::GetFileName($installer)
           [System.IO.File]::WriteAllText("$installer.sha256", "$hash  $basename" + [Environment]::NewLine)
+
+      - name: Build and verify RPM in disposable Fedora environments
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          image=registry.fedoraproject.org/fedora:44
+          rpm='dist/packages/mdview-0.1.0~preview.3-1.x86_64.rpm'
+          docker run --rm -v "$PWD:/workspace" -w /workspace "$image" bash -ec '
+            dnf -y install rpm-build
+            bash Blackboard/Tools/MdView/Packaging/build-rpm.sh dist/stage "dist/packages/mdview-0.1.0~preview.3-1.x86_64.rpm"
+          '
+          # Use a second clean container, not the build environment.
+          docker run --rm -v "$PWD:/workspace:ro" -w /workspace "$image" bash -ec '
+            bash Blackboard/Tools/MdView.Tests/test-rpm.sh "dist/packages/mdview-0.1.0~preview.3-1.x86_64.rpm"
+          '
+          (cd dist/packages && sha256sum "$(basename "$rpm")" > "$(basename "$rpm").sha256")
       - name: Upload smoke-tested preview archive
         uses: actions/upload-artifact@v4
         with:
@@ -233,6 +250,8 @@ jobs:
           test -f dist/packages/mdview-0.1.0-preview.3-win-x64.msi.sha256
           test -f dist/packages/mdview_0.1.0~preview.3_amd64.deb
           test -f dist/packages/mdview_0.1.0~preview.3_amd64.deb.sha256
+          test -f dist/packages/mdview-0.1.0~preview.3-1.x86_64.rpm
+          test -f dist/packages/mdview-0.1.0~preview.3-1.x86_64.rpm.sha256
           gh release create mdview-v0.1.0-preview.3 dist/packages/* \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "MdView 0.1.0-preview.3" \
