@@ -26,11 +26,11 @@ rpm -V mdview
 rpm -U --replacepkgs "$PACKAGE"
 [[ "$(mdview --version)" == 'mdview 0.1.0-preview.3' ]]
 dnf -y remove mdview
-! rpm -q mdview
-! test -e /usr/bin/mdview
-! test -L /usr/bin/mdview
-! test -e /usr/libexec/mdview/mdview
-! test -e /usr/share/applications/afrowave-mdview.desktop
-! test -e /usr/share/pixmaps/afrowave-mdview.png
-! test -e /usr/share/metainfo/ltd.afrowave.MdView.metainfo.xml
-! command -v mdview
+if rpm -q mdview; then exit 1; fi
+test ! -e /usr/bin/mdview
+test ! -L /usr/bin/mdview
+test ! -e /usr/libexec/mdview/mdview
+test ! -e /usr/share/applications/afrowave-mdview.desktop
+test ! -e /usr/share/pixmaps/afrowave-mdview.png
+test ! -e /usr/share/metainfo/ltd.afrowave.MdView.metainfo.xml
+if command -v mdview; then exit 1; fi
