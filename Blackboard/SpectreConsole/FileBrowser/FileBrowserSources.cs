@@ -82,3 +82,16 @@ public interface IFileBrowserSource
     Task<FileBrowserLocation?> GetParentAsync(
         FileBrowserLocation directory, CancellationToken cancellationToken = default);
 }
+
+/// <summary>Optional capability for selecting another drive root in the interactive picker.</summary>
+/// <remarks>Existing sources need not implement this interface. Roots are opaque,
+/// provider-qualified locations and may become unavailable before selection.</remarks>
+public interface IFileBrowserDriveSource : IFileBrowserSource
+{
+    /// <summary>Whether the source supports choosing between drive roots.</summary>
+    bool SupportsDriveSelection { get; }
+
+    /// <summary>Returns the current drive roots without recursively enumerating them.</summary>
+    Task<IReadOnlyList<FileBrowserLocation>> GetDriveRootsAsync(
+        CancellationToken cancellationToken = default);
+}

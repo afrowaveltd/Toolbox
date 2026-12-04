@@ -1288,3 +1288,15 @@ missing-input rejection verified without .NET. CI is configured to
 build the real packages, install, execute through PATH, reinstall,
 uninstall and generate SHA-256 files. New CI results and physical
 Windows/Debian acceptance are pending; no release claimed.
+
+## 2026-12-04 — Windows drive selection
+
+Maintainer reported that MdView cannot leave the current Windows drive.
+The shared FileBrowser now offers Change drive for local Windows
+sources using the optional IFileBrowserDriveSource contract. Drive
+roots are enumerated on demand; the chosen root is checked before
+navigation. Cancel/unavailable roots preserve the folder, filter and
+process CWD. Linux/macOS local menus and existing provider contracts
+remain unchanged. Seven focused FileBrowser regressions and an
+additional assertion in the existing MdView picker test are authored;
+new CI verification is pending. No new public release is claimed.

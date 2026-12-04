@@ -71,6 +71,12 @@ public sealed record SpectreFileBrowserLabels
     public string SelectFolder { get; init; } = "Select current folder";
     /// <summary>Action for navigating upward.</summary>
     public string Parent { get; init; } = "Parent folder ..";
+    /// <summary>Action for choosing another drive root.</summary>
+    public string ChangeDrive { get; init; } = "Change drive";
+    /// <summary>Prompt for selecting a drive root.</summary>
+    public string ChooseDrive { get; init; } = "Choose a drive";
+    /// <summary>Shown when no drive roots are available.</summary>
+    public string NoDrives { get; init; } = "No drives available; original directory unchanged.";
     /// <summary>Search action.</summary>
     public string Search { get; init; } = "Recursive search";
     /// <summary>Directory tree action.</summary>
@@ -236,6 +242,8 @@ public sealed class SpectreFileBrowser
             actions.Add(new MenuEntry(BrowserAction.Search, labels.Search));
             actions.Add(new MenuEntry(BrowserAction.Tree, labels.Tree));
             actions.Add(new MenuEntry(BrowserAction.Filter, labels.Filter));
+            if (_source is IFileBrowserDriveSource { SupportsDriveSelection: true })
+                actions.Add(new MenuEntry(BrowserAction.ChangeDrive, labels.ChangeDrive));
             var back = new MenuEntry(BrowserAction.Back, labels.Back);
             actions.Add(back);
 
@@ -271,6 +279,9 @@ public sealed class SpectreFileBrowser
                     else if (mode == FileBrowserPickMode.File)
                         return new FileBrowserPickResult(choice.Entry.Location, false);
                     break;
+                case BrowserAction.ChangeDrive:
+                    await ChangeDriveAsync(session, options, cancellationToken);
+                    break;
                 case BrowserAction.Search:
                     await SearchAsync(session, options, terminal, cancellationToken);
                     break;
@@ -284,6 +295,46 @@ public sealed class SpectreFileBrowser
                     filter = await FilterAsync(filter, options, cancellationToken);
                     break;
             }
+        }
+    }
+
+    private async Task ChangeDriveAsync(
+        FileBrowserNavigationSession session, SpectreFileBrowserOptions options,
+        CancellationToken token)
+    {
+        if (_source is not IFileBrowserDriveSource { SupportsDriveSelection: true } drives)
+            return;
+
+        var labels = options.Labels;
+        try
+        {
+            var roots = await drives.GetDriveRootsAsync(token);
+            var actions = roots
+                .Where(root => string.Equals(root.SourceId, _source.Id, StringComparison.Ordinal))
+                .Select(root => new MenuEntry(BrowserAction.DriveRoot, root.Value,
+                    FolderLocation: root)).ToList();
+            if (actions.Count == 0)
+            {
+                WriteLine(labels.NoDrives);
+                return;
+            }
+
+            var back = new MenuEntry(BrowserAction.Back, labels.Back);
+            actions.Add(back);
+            var choice = await ChooseAsync(labels.ChooseDrive, actions, back, options, token);
+            if (choice.Action != BrowserAction.DriveRoot || choice.FolderLocation is not { } target)
+                return;
+
+            // Check only the chosen root. If it is inaccessible or disappeared,
+            // retain the current folder and active filename filter.
+            await _source.ListAsync(target, token);
+            token.ThrowIfCancellationRequested();
+            session.NavigateTo(target);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException
+            or System.Security.SecurityException)
+        {
+            WriteLine(labels.ListingError + ": " + ex.Message);
         }
     }
 
@@ -522,7 +573,7 @@ public sealed class SpectreFileBrowser
 
     private enum BrowserAction
     {
-        Entry, Parent, SelectFolder, Search, Tree, Filter, Back,
+        Entry, Parent, SelectFolder, Search, Tree, Filter, Back, ChangeDrive, DriveRoot,
         Mask, Regex, All, Json, Text, Images, SearchMatch, TreeChild, TreeUse
     }
 

@@ -8,13 +8,32 @@ namespace Afrowave.Toolbox.Blackboard.SpectreConsole.FileBrowser;
 /// by recursive search or tree expansion, preventing common filesystem cycles.
 /// This is not a security sandbox; the host must enforce its own access policy.
 /// </remarks>
-public sealed class FileBrowserLocalSource : IFileBrowserSource
+public sealed class FileBrowserLocalSource : IFileBrowserDriveSource
 {
     /// <inheritdoc />
     public string Id => "local";
 
     /// <inheritdoc />
     public bool IsCaseSensitive => !OperatingSystem.IsWindows();
+
+
+    /// <inheritdoc />
+    public bool SupportsDriveSelection => OperatingSystem.IsWindows();
+
+    /// <inheritdoc />
+    public Task<IReadOnlyList<FileBrowserLocation>> GetDriveRootsAsync(
+        CancellationToken cancellationToken = default)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        // Do not probe volume labels, free space or readiness of all drives:
+        // removable and mapped network drives can be slow or disconnected.
+        IReadOnlyList<FileBrowserLocation> roots = SupportsDriveSelection
+            ? Directory.GetLogicalDrives()
+                .OrderBy(path => path, StringComparer.OrdinalIgnoreCase)
+                .Select(path => new FileBrowserLocation(Id, path)).ToArray()
+            : [];
+        return Task.FromResult(roots);
+    }
 
     /// <inheritdoc />
     public Task<IReadOnlyList<FileBrowserSourceEntry>> ListAsync(

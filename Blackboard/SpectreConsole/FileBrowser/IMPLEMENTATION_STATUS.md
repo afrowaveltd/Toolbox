@@ -163,3 +163,15 @@ Create the standalone .NET project and xUnit project, implement the testable nav
 ### Warning cleanup verified — 2026-10-25
 
 - [GitHub Actions #40232402628](https://github.com/afrowaveltd/Toolbox/actions/runs/40232402628) **SUCCESS**, including all 160 FileBrowser tests and **0 C# build warnings/errors** after the test-only assertion change. Published FileBrowser NuGet remained unchanged.
+
+## 2026-12-04 — Windows drive selection
+
+Maintainer reported that MdView cannot leave the current Windows drive.
+The shared FileBrowser now offers Change drive for local Windows
+sources using the optional IFileBrowserDriveSource contract. Drive
+roots are enumerated on demand; the chosen root is checked before
+navigation. Cancel/unavailable roots preserve the folder, filter and
+process CWD. Linux/macOS local menus and existing provider contracts
+remain unchanged. Seven focused FileBrowser regressions and an
+additional assertion in the existing MdView picker test are authored;
+new CI verification is pending. No new public release is claimed.

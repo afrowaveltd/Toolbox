@@ -1143,3 +1143,8 @@ Next perform an **alternating B/A/B manual comparison** on
 the same physical H: drive using the commands in
 [the HDD benchmark guide](../MdView.Benchmarks/Docs/HDD-Benchmark/en.md).
 Do not infer an optimization speedup from one run.
+
+
+## Windows drive selection
+
+The local file menu now offers **Change drive** on Windows through the shared FileBrowser. Choose a drive root and continue browsing with the existing Markdown filter. Escape or an unreadable drive leaves the current folder unchanged. Linux is unchanged. See [shared picker](../../SpectreConsole/FileBrowser/Docs/Windows-Drive-Selection/en.md).

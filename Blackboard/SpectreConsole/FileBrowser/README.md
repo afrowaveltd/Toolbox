@@ -116,3 +116,8 @@ Pending optional follow-ups: test a public NuGet.org restore after indexing, run
 - [Implementation Status](https://github.com/afrowaveltd/Toolbox/blob/master/Blackboard/SpectreConsole/FileBrowser/IMPLEMENTATION_STATUS.md)
 
 Inspired by [Lutonet/SpectreConsoleFileBrowser](https://github.com/Lutonet/SpectreConsoleFileBrowser). Source: [Afrowave Toolbox](https://github.com/afrowaveltd/Toolbox).
+
+
+## Windows drive selection (next preview)
+
+The local Windows picker supports **Change drive** in file and folder modes. See [Windows drive selection](Docs/Windows-Drive-Selection/en.md). The source package candidate is 0.1.0-preview.2; published 0.1.0-preview.1 is unchanged.

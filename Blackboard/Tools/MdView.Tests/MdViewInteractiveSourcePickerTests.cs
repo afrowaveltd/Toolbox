@@ -39,6 +39,8 @@ public sealed class MdViewInteractiveSourcePickerTests
         Assert.Equal(MdViewSourceKind.Local, result.Kind);
         Assert.Equal(file, result.Value);
         Assert.Equal(original, await File.ReadAllBytesAsync(file));
+        Assert.Equal(OperatingSystem.IsWindows(),
+            console.Output.Contains("Change drive", StringComparison.Ordinal));
     }
 
     [Fact]

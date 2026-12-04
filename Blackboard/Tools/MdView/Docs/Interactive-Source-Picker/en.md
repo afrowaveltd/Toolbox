@@ -65,3 +65,6 @@ directly clickable terminal hyperlinks.
 Tests cover both menu forms, catalog selection and rate-limit fallback,
 `MdViewSession` dispatch, and visible link preview. Newly added tests
 require a fresh maintainer run.
+
+
+On Windows, the local file browser now offers **Change drive**. Drive switching retains the Markdown filter and does not change the process working directory. Escape returns to the original folder.

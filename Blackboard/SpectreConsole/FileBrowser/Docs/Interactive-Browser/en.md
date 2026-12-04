@@ -27,6 +27,8 @@ Starting folder defaults to the current working directory. The demo is never a d
 - Select **Browse directory tree** for a lazy folder-only view. Select subdirectories to expand; "Open this folder in browser" navigates the main picker to that folder. This initial implementation presents one folder level at a time with full current path, rather than a persistently expanded multicOLUMN tree.
 - Every main/submenu has a Back/Cancel choice, so terminal shortcuts intercepted by SSH/tmux are not required.
 
+On Windows the local picker additionally offers **Change drive**. See [drive selection](../Windows-Drive-Selection/en.md).
+
 ## Filename matcher contracts
 
 `FileBrowserNameMatcher(pattern, mode, ignoreCase, regexTimeout)` implements shared matching for listing filters and recursive searches.
